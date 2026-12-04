@@ -1,0 +1,157 @@
+/* ==============================
+   PROFILE PAGE
+================================= */
+
+.profile-container {
+  width: 90%;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* PAGE HEADING */
+
+.profile-container h1 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.profile-container > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* PROFILE SECTIONS */
+
+.profile-details,
+.profile-form-section {
+  padding: 22px;
+  margin-bottom: 25px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.profile-details h2,
+.profile-form-section h2 {
+  font-size: 18px;
+  color: #1e293b;
+  margin-bottom: 20px;
+}
+
+/* ACCOUNT INFORMATION */
+
+.profile-info p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.profile-info span {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* FORMS */
+
+.profile-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* BUTTONS */
+
+.profile-form-section button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #102b46;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.profile-form-section button:hover {
+  background-color: #102b46;
+}
+
+/* FEEDBACK MESSAGES */
+
+#name-message,
+#password-message {
+  font-size: 14px;
+  text-align: center;
+}
+
+/* BACK LINK */
+
+.back-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #102b46;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .profile-container {
+    width: 92%;
+    margin: 40px auto;
+    padding: 25px 20px;
+  }
+
+  .profile-container h1 {
+    font-size: 22px;
+  }
+
+  .profile-details,
+  .profile-form-section {
+    padding: 18px;
+  }
+}

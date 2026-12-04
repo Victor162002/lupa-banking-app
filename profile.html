@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | LUPA Bank</title>
+
+    <link rel="stylesheet" href="styles/profile.css" />
+  </head>
+  <body>
+    <main class="profile-container">
+      <h1>My Profile</h1>
+      <p>View and manage your account information.</p>
+    </main>
+
+    <section class="profile-details">
+      <h2>Account Information</h2>
+
+      <div class="profile-info">
+        <p>Full Name: <span id="profile-name"></span></p>
+
+        <p>Email Address: <span id="profile-email"></span></p>
+
+        <p>Account Number: <span id="profile-account-number"></span></p>
+      </div>
+    </section>
+
+    <section class="profile-form-section">
+      <h2>Update Your Name</h2>
+
+      <form id="update-name-form">
+        <div class="input-group">
+          <label for="new-name">Full Name</label>
+
+          <input
+            type="text"
+            id="new-name"
+            placeholder="Enter your new name"
+            required
+          />
+        </div>
+
+        <button type="submit">Update Name</button>
+
+        <p id="name-message"></p>
+      </form>
+    </section>
+
+    <section class="profile-form-section">
+      <h2>Change Password</h2>
+
+      <form id="change-password-form">
+        <div class="input-group">
+          <label for="current-password">Current Password</label>
+
+          <input
+            type="password"
+            id="current-password"
+            placeholder="Enter your current password"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="new-password">New Password</label>
+
+          <input
+            type="password"
+            id="new-password"
+            placeholder="Enter your new password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="confirm-password">Confirm New Password</label>
+
+          <input
+            type="password"
+            id="confirm-password"
+            placeholder="Confirm your new password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <button type="submit">Change Password</button>
+
+        <p id="password-message"></p>
+      </form>
+    </section>
+
+    <a href="dashboard.html" class="back-link"> ← Back to Dashboard </a>
+
+    <script type="module" src="js/modules/profile.js"></script>
+  </body>
+</html>

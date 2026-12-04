@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy Airtime | LUPA Bank</title>
+    <link rel="stylesheet" href="styles/airtime.css" />
+  </head>
+
+  <body>
+    <main class="airtime-container">
+      <h1>Buy Airtime</h1>
+      <p>Purchase airtime directly from your LUPA account.</p>
+
+      <div class="airtime-card">
+        <form id="airtime-form">
+          <!-- NETWORK -->
+          <div class="input-group">
+            <label for="network">Select Network</label>
+            <select id="network" required>
+              <option value="">Choose Network</option>
+              <option value="MTN">MTN</option>
+              <option value="Airtel">Airtel</option>
+              <option value="Glo">Glo</option>
+              <option value="9mobile">9mobile</option>
+            </select>
+          </div>
+
+          <!-- PHONE NUMBER -->
+          <div class="input-group">
+            <label for="phone-number">Phone Number</label>
+            <input
+              type="tel"
+              id="phone-number"
+              placeholder="Enter phone number"
+              maxlength="11"
+              required
+            />
+          </div>
+
+          <!-- AMOUNT -->
+          <div class="input-group">
+            <label for="airtime-amount">Amount (₦)</label>
+            <input
+              type="number"
+              id="airtime-amount"
+              placeholder="Enter amount"
+              min="50"
+              step="1"
+              required
+            />
+          </div>
+
+          <button type="submit" class="primary-btn">Buy Airtime</button>
+
+          <p id="airtime-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <a href="dashboard.html">Back to Dashboard</a>
+    </main>
+
+    <script type="module" src="js/modules/airtime.js"></script>
+  </body>
+</html>

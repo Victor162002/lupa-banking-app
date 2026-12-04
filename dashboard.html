@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUPA | Banking</title>
+
+    <link rel="stylesheet" href="styles/lupa-bank.css" />
+    <link rel="stylesheet" href="styles/general.css" />
+    <link rel="stylesheet" href="styles/header.css" />
+  </head>
+
+  <body>
+    <main class="dashboard" id="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h1 class="logo">LUPA<span>.</span></h1>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-link active">Dashboard</a>
+          <a href="#" class="nav-link">Transfer</a>
+          <a href="#" class="nav-link">Fund Account</a>
+          <a href="#" class="nav-link">Airtime</a>
+          <a href="#" class="nav-link">Data</a>
+          <a href="#" class="nav-link">Transactions</a>
+          <a href="#" class="nav-link">Profile</a>
+        </nav>
+
+        <button type="button" id="logout-btn" class="logout-btn">Logout</button>
+      </aside>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <section class="dashboard-content">
+        <!-- DASHBOARD HEADER -->
+        <header class="dashboard-header">
+          <div>
+            <h2 id="welcome-name">Welcome back!</h2>
+            <p>Here's an overview of your account.</p>
+          </div>
+
+          <div class="user-avatar" id="user-avatar">U</div>
+        </header>
+
+        <!-- ACCOUNT BALANCE -->
+        <section class="balance-card">
+          <div class="balance-top">
+            <p>Available Balance</p>
+
+            <button type="button" id="toggle-balance">Hide balance</button>
+          </div>
+
+          <h1 id="account-balance">₦100</h1>
+
+          <div class="account-details">
+            <div>
+              <p>Account Name</p>
+              <h3 id="account-name">User Name</h3>
+            </div>
+
+            <div>
+              <p>Account Number</p>
+              <h3 id="account-number">0000000000</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <p>Total Received</p>
+            <h2 id="total-received">₦0.00</h2>
+          </div>
+
+          <div class="stat-card">
+            <p>Total Transferred</p>
+            <h2 id="total-transferred">₦0.00</h2>
+          </div>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="dashboard-section">
+          <h2>Quick Actions</h2>
+
+          <div class="quick-actions">
+            <a href="transfer.html" type="button" class="quick-action">
+              <span>↗</span>
+              <h3>Transfer</h3>
+              <p>Send money</p>
+            </a>
+
+            <a href="fund.html" type="button" class="quick-action">
+              <span>＋</span>
+              <h3>Fund Account</h3>
+              <p>Add money</p>
+            </a>
+
+            <a href="airtime.html" type="button" class="quick-action">
+              <span>◉</span>
+              <h3>Airtime</h3>
+              <p>Buy airtime</p>
+            </a>
+
+            <a href="data.html" type="button" class="quick-action">
+              <span>▤</span>
+              <h3>Data</h3>
+              <p>Buy data</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- RECENT TRANSACTIONS -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Recent Transactions</h2>
+            <a href="transactions.html">View all</a>
+          </div>
+
+          <div id="recent-transactions" class="transactions-list">
+            <p class="empty-message">No transactions yet.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+
+  <script type="module" src="js/dashboard.js"></script>
+</html>

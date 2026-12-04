@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Transfer Money | LUPA Bank</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="styles/transfer.css" />
+  </head>
+
+  <body>
+    <main class="transfer-container">
+      <h1>Transfer Money</h1>
+
+      <p>Send money to another LUPA account.</p>
+
+      <div class="transfer-card">
+        <form id="transfer-form">
+          <!-- RECIPIENT ACCOUNT NUMBER -->
+          <div class="input-group">
+            <label for="transfer-account-number">
+              Recipient Account Number
+            </label>
+
+            <input
+              type="text"
+              id="transfer-account-number"
+              placeholder="Enter account number"
+              maxlength="10"
+              minlength="10"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              required
+            />
+
+            <button type="button" id="verify-account-btn">
+              Verify Account
+            </button>
+          </div>
+
+          <!-- RECIPIENT NAME -->
+          <p id="recipient-name" aria-live="polite"></p>
+
+          <!-- TRANSFER AMOUNT -->
+          <div class="input-group">
+            <label for="transfer-amount">Amount (₦)</label>
+
+            <input
+              type="number"
+              id="transfer-amount"
+              placeholder="Enter amount"
+              min="1"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <!-- SUBMIT BUTTON -->
+          <button type="submit" class="primary-btn">Transfer Money</button>
+
+          <!-- FEEDBACK MESSAGE -->
+          <p id="transfer-message" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- BACK TO DASHBOARD -->
+      <a href="dashboard.html">← Back to Dashboard</a>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/modules/transfer.js"></script>
+  </body>
+</html>

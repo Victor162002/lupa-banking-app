@@ -1,0 +1,80 @@
+/* FORM CARD & INPUTS */
+.form-card {
+  max-width: 520px;
+}
+
+.form-card form {
+  margin-top: 22px;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #34495e;
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: white;
+  color: #172b40;
+  transition: 0.25s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #1b9b79;
+  box-shadow: 0 0 0 3px rgba(27, 155, 121, 0.12);
+}
+
+.helper-text {
+  margin-top: 7px;
+  font-size: 13px;
+  color: #159875;
+  font-weight: bold;
+  min-height: 18px;
+}
+
+/* PRIMARY FORM BUTTON */
+.primary-btn {
+  width: 100%;
+  padding: 14px;
+  background: #102b46;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.primary-btn:hover {
+  background: #1b9b79;
+}
+
+/* FEEDBACK MESSAGES */
+.feedback-message {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.feedback-message.success {
+  color: #159875;
+}
+
+.feedback-message.error {
+  color: #d9534f;
+}

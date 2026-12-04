@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fund Account | LUPA Bank</title>
+
+    <link rel="stylesheet" href="styles/fund.css" />
+  </head>
+
+  <body>
+    <main class="fund-container">
+      <h1>Fund Your Account</h1>
+      <p>Add money to your LUPA account.</p>
+
+      <form id="fund-form">
+        <label for="fund-amount">Enter Amount</label>
+        <input
+          type="number"
+          id="fund-amount"
+          placeholder="Enter amount"
+          min="1"
+          required
+        />
+
+        <button type="submit">Fund Account</button>
+      </form>
+
+      <p id="fund-message"></p>
+
+      <a href="dashboard.html">Back to Dashboard</a>
+    </main>
+
+    <script type="module" src="js/modules/fund.js"></script>
+  </body>
+</html>

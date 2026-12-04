@@ -1,0 +1,117 @@
+/* ==============================
+   FUND ACCOUNT PAGE
+================================= */
+
+.fund-container {
+  width: 90%;
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* PAGE HEADING */
+
+.fund-container h1 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.fund-container > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* FUNDING FORM */
+
+#fund-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#fund-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+#fund-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#fund-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* FUND BUTTON */
+
+#fund-form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #102b46;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#fund-form button:hover {
+  background-color: #102b46;
+}
+
+/* FEEDBACK MESSAGE */
+
+#fund-message {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* BACK TO DASHBOARD LINK */
+
+.fund-container a {
+  display: inline-block;
+  margin-top: 25px;
+  color: #102b46;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.fund-container a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .fund-container {
+    width: 92%;
+    margin: 40px auto;
+    padding: 25px 20px;
+  }
+
+  .fund-container h1 {
+    font-size: 22px;
+  }
+}

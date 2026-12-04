@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUPA | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard/base.css" />
+    <link rel="stylesheet" href="dashboard/sidebar.css" />
+    <link rel="stylesheet" href="dashboard/header.css" />
+    <link rel="stylesheet" href="dashboard/dashboard.css" />
+    <link rel="stylesheet" href="dashboard/forms.css" />
+    <link rel="stylesheet" href="dashboard/responsive.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h1 class="logo">LUPA<span>.</span></h1>
+
+        <nav class="nav-menu">
+          <button
+            type="button"
+            class="nav-btn active"
+            data-section="dashboard-section"
+          >
+            Dashboard
+          </button>
+
+          <button type="button" class="nav-btn" data-section="fund-section">
+            Fund Account
+          </button>
+
+          <button type="button" class="nav-btn" data-section="transfer-section">
+            Transfer
+          </button>
+
+          <button type="button" class="nav-btn" data-section="airtime-section">
+            Buy Airtime
+          </button>
+
+          <button type="button" class="nav-btn" data-section="data-section">
+            Buy Data
+          </button>
+
+          <button type="button" class="nav-btn" data-section="history-section">
+            Transactions
+          </button>
+
+          <button type="button" class="nav-btn" data-section="profile-section">
+            Profile
+          </button>
+        </nav>
+
+        <button type="button" id="logout-btn" class="logout-btn">
+          Log Out
+        </button>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+          <div>
+            <h2 id="page-heading">Dashboard</h2>
+            <p id="greeting-text">Welcome back!</p>
+          </div>
+
+          <div class="account-pill">
+            <span>Acct No:</span>
+            <strong id="header-account-number">----------</strong>
+          </div>
+        </header>
+
+        <!-- 1. DASHBOARD OVERVIEW SECTION -->
+        <section id="dashboard-section" class="content-section">
+          <div class="summary-grid">
+            <!-- AVAILABLE BALANCE -->
+            <div class="card balance-card">
+              <div class="balance-header">
+                <span class="card-label">Available Balance</span>
+
+                <button type="button" id="toggle-balance-btn" class="small-btn">
+                  Hide
+                </button>
+              </div>
+
+              <h3 id="available-balance">$0.00</h3>
+
+              <p class="card-subtext">
+                Account Holder:
+                <span id="dashboard-user-name">User</span>
+              </p>
+            </div>
+
+            <!-- TOTAL RECEIVED -->
+            <div class="card">
+              <span class="card-label">Total Received</span>
+              <h3 id="total-received">$0.00</h3>
+
+              <p class="card-subtext">Money added &amp; incoming transfers</p>
+            </div>
+
+            <!-- TOTAL TRANSFERRED -->
+            <div class="card">
+              <span class="card-label">Total Transferred</span>
+              <h3 id="total-transferred">$0.00</h3>
+
+              <p class="card-subtext">Transfers, airtime &amp; data spent</p>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="quick-actions">
+            <h3>Quick Actions</h3>
+
+            <div class="action-buttons">
+              <button
+                type="button"
+                class="action-btn"
+                data-section="fund-section"
+              >
+                Fund Account
+              </button>
+
+              <button
+                type="button"
+                class="action-btn"
+                data-section="transfer-section"
+              >
+                Transfer Money
+              </button>
+
+              <button
+                type="button"
+                class="action-btn"
+                data-section="airtime-section"
+              >
+                Buy Airtime
+              </button>
+
+              <button
+                type="button"
+                class="action-btn"
+                data-section="data-section"
+              >
+                Buy Data
+              </button>
+            </div>
+          </div>
+
+          <!-- RECENT TRANSACTIONS -->
+          <div class="recent-transactions">
+            <h3>Recent Transactions</h3>
+
+            <div id="recent-transactions-list" class="transactions-list">
+              <p class="empty-state">No transactions yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. FUND ACCOUNT SECTION -->
+        <section id="fund-section" class="content-section hidden">
+          <div class="card form-card">
+            <h3>Fund Your Account</h3>
+
+            <p class="card-subtext">Add funds to your LUPA account balance.</p>
+
+            <form id="fund-form">
+              <div class="input-group">
+                <label for="fund-amount">Amount to Fund</label>
+
+                <input
+                  type="number"
+                  id="fund-amount"
+                  min="1"
+                  step="0.01"
+                  placeholder="Enter amount (e.g. 5000)"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-btn">Fund Account</button>
+            </form>
+
+            <p
+              id="fund-message"
+              class="feedback-message"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <!-- 3. MONEY TRANSFER SECTION -->
+        <section id="transfer-section" class="content-section hidden">
+          <div class="card form-card">
+            <h3>Transfer Money</h3>
+
+            <p class="card-subtext">
+              Send money to another registered LUPA account.
+            </p>
+
+            <form id="transfer-form">
+              <div class="input-group">
+                <label for="recipient-account">
+                  Recipient Account Number
+                </label>
+
+                <input
+                  type="text"
+                  id="recipient-account"
+                  placeholder="Enter 10-digit account number"
+                  required
+                />
+
+                <p id="recipient-name-display" class="helper-text"></p>
+              </div>
+
+              <div class="input-group">
+                <label for="transfer-amount">Amount to Transfer</label>
+
+                <input
+                  type="number"
+                  id="transfer-amount"
+                  min="1"
+                  step="0.01"
+                  placeholder="Enter amount"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-btn">Send Money</button>
+            </form>
+
+            <p
+              id="transfer-message"
+              class="feedback-message"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <!-- 4. AIRTIME PURCHASE SECTION -->
+        <section id="airtime-section" class="content-section hidden">
+          <div class="card form-card">
+            <h3>Buy Airtime</h3>
+            <p class="card-subtext">
+              Top up airtime for any supported network.
+            </p>
+
+            <form id="airtime-form">
+              <div class="input-group">
+                <label for="airtime-network">Select Network</label>
+                <select id="airtime-network" required>
+                  <option value="">-- Choose a network --</option>
+                  <option value="MTN">MTN</option>
+                  <option value="Airtel">Airtel</option>
+                  <option value="Glo">Glo</option>
+                  <option value="9mobile">9mobile</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="airtime-phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="airtime-phone"
+                  placeholder="Enter phone number (e.g. 08012345678)"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="airtime-amount">Amount</label>
+                <input
+                  type="number"
+                  id="airtime-amount"
+                  min="50"
+                  step="50"
+                  placeholder="Enter airtime amount"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-btn">Buy Airtime</button>
+            </form>
+
+            <p
+              id="airtime-message"
+              class="feedback-message"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <!-- 5. DATA PURCHASE SECTION -->
+        <section id="data-section" class="content-section hidden">
+          <div class="card form-card">
+            <h3>Buy Data</h3>
+            <p class="card-subtext">
+              Choose a network and data plan to purchase.
+            </p>
+
+            <form id="data-form">
+              <div class="input-group">
+                <label for="data-network">Select Network</label>
+                <select id="data-network" required>
+                  <option value="">-- Choose a network --</option>
+                  <option value="MTN">MTN</option>
+                  <option value="Airtel">Airtel</option>
+                  <option value="Glo">Glo</option>
+                  <option value="9mobile">9mobile</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="data-phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="data-phone"
+                  placeholder="Enter phone number"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="data-plan">Select Data Plan</label>
+                <select id="data-plan" required>
+                  <option value="">-- Choose a data plan --</option>
+                  <option value="1GB - 30 Days" data-price="500">
+                    1GB (30 Days) - 500
+                  </option>
+                  <option value="2.5GB - 30 Days" data-price="1000">
+                    2.5GB (30 Days) - 1,000
+                  </option>
+                  <option value="6GB - 30 Days" data-price="2500">
+                    6GB (30 Days) - 2,500
+                  </option>
+                  <option value="15GB - 30 Days" data-price="5000">
+                    15GB (30 Days) - 5,000
+                  </option>
+                </select>
+              </div>
+
+              <button type="submit" class="primary-btn">Buy Data</button>
+            </form>
+
+            <p
+              id="data-message"
+              class="feedback-message"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <!-- 6. TRANSACTION HISTORY SECTION -->
+        <section id="history-section" class="content-section hidden">
+          <div class="card">
+            <h3>Transaction History</h3>
+            <p class="card-subtext">
+              All your deposits, transfers, airtime and data transactions.
+            </p>
+
+            <div id="all-transactions-list" class="transactions-list">
+              <p class="empty-state">No transactions recorded yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PROFILE SECTION -->
+        <section id="profile-section" class="content-section hidden">
+          <div class="profile-grid">
+            <div class="card">
+              <h3>Account Details</h3>
+              <p class="card-subtext">
+                Your registered LUPA profile information.
+              </p>
+
+              <div class="profile-info">
+                <p>
+                  <strong>Full Name:</strong>
+                  <span id="profile-full-name">---</span>
+                </p>
+                <p>
+                  <strong>Email Address:</strong>
+                  <span id="profile-email">---</span>
+                </p>
+                <p>
+                  <strong>Account Number:</strong>
+                  <span id="profile-account-number">---</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="card form-card">
+              <h3>Update Profile</h3>
+              <p class="card-subtext">
+                Update your full name or change your password.
+              </p>
+
+              <form id="profile-form">
+                <div class="input-group">
+                  <label for="update-full-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="update-full-name"
+                    placeholder="Enter new full name"
+                    required
+                  />
+                </div>
+
+                <div class="input-group">
+                  <label for="new-password">New Password (Optional)</label>
+                  <input
+                    type="password"
+                    id="new-password"
+                    placeholder="Leave blank to keep current password"
+                  />
+                </div>
+
+                <button type="submit" class="primary-btn">Save Changes</button>
+              </form>
+
+              <p
+                id="profile-message"
+                class="feedback-message"
+                aria-live="polite"
+              ></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

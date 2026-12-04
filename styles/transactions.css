@@ -1,0 +1,137 @@
+/* ==============================
+   TRANSACTION HISTORY PAGE
+================================= */
+
+.transactions-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* PAGE HEADING */
+
+.transactions-container h1 {
+  font-size: 26px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.transactions-container > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* TRANSACTION LIST */
+
+#transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* INDIVIDUAL TRANSACTION */
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+/* TRANSACTION DETAILS */
+
+.transaction-details h4 {
+  font-size: 15px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.transaction-details p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.transaction-details small {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* TRANSACTION AMOUNT */
+
+.transaction-amount {
+  text-align: right;
+}
+
+.transaction-amount h4 {
+  font-size: 15px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.transaction-amount small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* EMPTY TRANSACTION MESSAGE */
+
+.empty-message {
+  padding: 30px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* BACK TO DASHBOARD LINK */
+
+.transactions-container a {
+  display: inline-block;
+  margin-top: 25px;
+  color: #102b46;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.transactions-container a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .transactions-container {
+    width: 92%;
+    margin: 40px auto;
+    padding: 25px 20px;
+  }
+
+  .transactions-container h1 {
+    font-size: 22px;
+  }
+
+  .transaction-item {
+    padding: 14px;
+  }
+
+  .transaction-details h4,
+  .transaction-amount h4 {
+    font-size: 13px;
+  }
+
+  .transaction-details p {
+    font-size: 12px;
+  }
+}

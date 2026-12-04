@@ -1,0 +1,70 @@
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: #102b46;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 28px;
+  letter-spacing: -1px;
+  margin-bottom: 35px;
+  padding-left: 10px;
+}
+
+.logo span {
+  color: #36d6a5;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #c4d0dd;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.nav-btn.active {
+  background: #1b9b79;
+  color: white;
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffb4b4;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: 0.25s;
+}
+
+.logout-btn:hover {
+  background: #d9534f;
+  color: white;
+  border-color: #d9534f;
+}
