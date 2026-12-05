@@ -74,3 +74,37 @@ GitHub: [Victor162002](https://github.com/Victor162002)
 ---
 
 _Built as part of my software development learning journey._
+
+## Application Screenshots
+
+### Login and Registration
+
+![Login Page](screenshots/login.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Fund Account
+
+![Fund Account](screenshots/fund.png)
+
+### Transfer
+
+![Transfer](screenshots/transfer.png)
+
+### Airtime
+
+![Airtime](screenshots/airtime.png)
+
+### Data
+
+![Data](screenshots/data.png)
+
+### Transaction History
+
+![Transaction History](screenshots/transctions.png)
+
+### Profile
+
+![Profile](screenshots/profile.png)
