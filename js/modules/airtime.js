@@ -1,6 +1,12 @@
 // IMPORT STORAGE FUNCTIONS
 import { getCurrentUser, getUsers, saveUsers } from "./storage.js";
 
+window.addEventListener("pageshow", () => {
+  if (!getCurrentUser()) {
+    window.location.replace("lupa-bank.html");
+  }
+});
+
 // SELECT HTML ELEMENTS
 const airtimeForm = document.getElementById("airtime-form");
 
@@ -17,7 +23,7 @@ const currentUser = getCurrentUser();
 
 // CHECK IF USER IS LOGGED IN
 if (!currentUser) {
-  window.location.href = "index.html";
+  window.location.href = "lupa-bank.html";
 }
 
 // HANDLE AIRTIME FORM SUBMISSION
@@ -92,4 +98,4 @@ airtimeForm.addEventListener("submit", (event) => {
 
   // RESET FORM
   airtimeForm.reset();
-}); 
+});

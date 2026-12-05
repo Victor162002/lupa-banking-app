@@ -1,5 +1,11 @@
 import { getCurrentUser } from "./storage.js";
 
+window.addEventListener("pageshow", () => {
+  if (!getCurrentUser()) {
+    window.location.replace("../lupa-bank.html");
+  }
+});
+
 const transactionsList = document.getElementById("transactions-list");
 
 // GET CURRENTLY LOGGED-IN USER

@@ -1,67 +1,71 @@
 // IMPORT STORAGE FUNCTIONS
 import { getCurrentUser, getUsers, saveUsers } from "./storage.js";
 
-// SELECT HTML ELEMENTS
-const transferForm = document.getElementById("transfer-form");
+// CHECK IF USER IS LOGGED IN
+function checkLoginStatus() {
+  if (!getCurrentUser()) {
+    window.location.replace("../lupa-bank.html");
+    return false;
+  }
 
-const accountNumberInput = document.getElementById("transfer-account-number");
+  return true;
+}
 
-const verifyAccountBtn = document.getElementById("verify-account-btn");
+// CHECK IMMEDIATELY WHEN THE PAGE LOADS
+if (!checkLoginStatus()) {
+  throw new Error("User is not logged in.");
+}
 
-const recipientName = document.getElementById("recipient-name");
-
-const transferAmount = document.getElementById("transfer-amount");
-
-const transferMessage = document.getElementById("transfer-message");
+// CHECK AGAIN WHEN THE PAGE IS RESTORED FROM BROWSER HISTORY
+window.addEventListener("pageshow", () => {
+  checkLoginStatus();
+});
 
 // GET CURRENTLY LOGGED-IN USER
 const currentUser = getCurrentUser();
 
-// CHECK IF USER IS LOGGED IN
-if (!currentUser) {
-  window.location.href = "lupa-bank.html";
-}
+// SELECT HTML ELEMENTS
+const transferForm = document.getElementById("transfer-form");
+const accountNumberInput = document.getElementById("transfer-account-number");
+const verifyAccountBtn = document.getElementById("verify-account-btn");
+const recipientName = document.getElementById("recipient-name");
+const transferAmount = document.getElementById("transfer-amount");
+const transferMessage = document.getElementById("transfer-message");
 
 // VERIFY RECIPIENT ACCOUNT
 let recipientUser = null;
 
 verifyAccountBtn.addEventListener("click", () => {
-  // Get the account number entered
   const accountNumber = accountNumberInput.value.trim();
-
-  // Get all registered users
   const users = getUsers();
 
-  // Reset previous verification
   recipientUser = null;
   recipientName.textContent = "";
   transferMessage.textContent = "";
 
-  // Check account number length
+  // CHECK ACCOUNT NUMBER LENGTH
   if (!/^\d{10}$/.test(accountNumber)) {
     recipientName.textContent = "Enter a valid 10-digit account number.";
     return;
   }
 
-  // Find the recipient
+  // FIND RECIPIENT
   recipientUser = users.find((user) => {
     return user.accountNumber === accountNumber;
   });
 
-  // Check whether recipient exists
   if (!recipientUser) {
     recipientName.textContent = "Account not found.";
     return;
   }
 
-  // Prevent transferring to yourself
+  // PREVENT TRANSFERRING TO YOURSELF
   if (recipientUser.email === currentUser.email) {
     recipientUser = null;
     recipientName.textContent = "You cannot transfer money to yourself.";
     return;
   }
 
-  // Display recipient's name
   recipientName.textContent = `Account name: ${recipientUser.fullName}`;
 });
 
@@ -69,54 +73,52 @@ verifyAccountBtn.addEventListener("click", () => {
 transferForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  // Get the entered amount
   const amount = Number(transferAmount.value);
 
-  // Validate the amount
+  // VALIDATE AMOUNT
   if (!Number.isFinite(amount) || amount <= 0) {
     transferMessage.textContent = "Please enter a valid amount.";
     return;
   }
 
-  // Make sure an account has been verified
+  // CHECK RECIPIENT VERIFICATION
   if (!recipientUser) {
     transferMessage.textContent = "Please verify the recipient's account.";
     return;
   }
 
-  // Get the latest users from LocalStorage
+  // GET LATEST USERS
   const users = getUsers();
 
-  // Find the sender
+  // FIND SENDER
   const senderIndex = users.findIndex((user) => {
     return user.email === currentUser.email;
   });
 
-  // Find the recipient again using the account number
+  // FIND RECIPIENT
   const recipientIndex = users.findIndex((user) => {
-    return user.accountNumber === accountNumberInput.value.trim();
+    return user.accountNumber === recipientUser.accountNumber;
   });
 
-  // Check whether both accounts exist
   if (senderIndex === -1 || recipientIndex === -1) {
     transferMessage.textContent = "Account not found.";
     return;
   }
 
-  // Check available balance
+  // CHECK AVAILABLE BALANCE
   if (Number(users[senderIndex].balance) < amount) {
     transferMessage.textContent = "Insufficient balance.";
     return;
   }
 
-  // Deduct money from sender
+  // DEDUCT FROM SENDER
   users[senderIndex].balance = Number(users[senderIndex].balance) - amount;
 
-  // Add money to recipient
+  // CREDIT RECIPIENT
   users[recipientIndex].balance =
     Number(users[recipientIndex].balance) + amount;
 
-  // Create sender transaction
+  // CREATE SENDER TRANSACTION
   const senderTransaction = {
     id: Date.now(),
     type: "Transfer",
@@ -127,7 +129,7 @@ transferForm.addEventListener("submit", (event) => {
     status: "Successful",
   };
 
-  // Create recipient transaction
+  // CREATE RECIPIENT TRANSACTION
   const recipientTransaction = {
     id: Date.now() + 1,
     type: "Transfer",
@@ -138,20 +140,20 @@ transferForm.addEventListener("submit", (event) => {
     status: "Successful",
   };
 
-  // Save transactions
+  // SAVE TRANSACTIONS
   users[senderIndex].transactions.push(senderTransaction);
   users[recipientIndex].transactions.push(recipientTransaction);
 
-  // Save updated users to LocalStorage
+  // SAVE UPDATED USERS
   saveUsers(users);
 
-  // Display success message
+  // DISPLAY SUCCESS MESSAGE
   transferMessage.textContent = `₦${amount.toLocaleString("en-NG")} transferred successfully!`;
 
-  // Reset the form
+  // RESET FORM
   transferForm.reset();
 
-  // Clear previous recipient verification
+  // CLEAR RECIPIENT VERIFICATION
   recipientUser = null;
   recipientName.textContent = "";
 });

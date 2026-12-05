@@ -1,6 +1,12 @@
 // IMPORT STORAGE FUNCTIONS
 import { getCurrentUser, getUsers, saveUsers } from "./storage.js";
 
+// CHECK IF A USER IS ALREADY LOGGED IN
+window.addEventListener("pageshow", () => {
+  if (!getCurrentUser()) {
+    window.location.replace("../lupa-bank.html");
+  }
+});
 // SELECT HTML ELEMENTS
 const dataForm = document.getElementById("data-form");
 const networkInput = document.getElementById("data-network");

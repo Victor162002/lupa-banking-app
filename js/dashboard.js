@@ -1,11 +1,14 @@
 // IMPORT STORAGE FUNCTION
 import { getCurrentUser } from "./modules/storage.js";
 
-/* =====================================
-   1. GET THE LOGGED-IN USER
-===================================== */
-
 const currentUser = getCurrentUser();
+
+// RECHECK LOGIN STATUS WHEN THE PAGE IS RESTORED
+window.addEventListener("pageshow", () => {
+  if (!getCurrentUser()) {
+    window.location.replace("../lupa-bank.html");
+  }
+});
 
 // CONTROL BALANCE VISIBILITY
 let balanceVisible = true;
@@ -174,6 +177,6 @@ if (!currentUser) {
   logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("lupaCurrentUser");
 
-    window.location.href = "lupa-bank.html";
+    window.location.replace("lupa-bank.html");
   });
 }

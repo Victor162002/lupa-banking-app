@@ -1,5 +1,10 @@
 import { getCurrentUser, getUsers, saveUsers } from "./storage.js";
-
+// CHECK IF A USER IS ALREADY LOGGED IN
+window.addEventListener("pageshow", () => {
+  if (!getCurrentUser()) {
+    window.location.replace("../lupa-bank.html");
+  }
+});
 const fundForm = document.getElementById("fund-form");
 const fundAmount = document.getElementById("fund-amount");
 const fundMessage = document.getElementById("fund-message");

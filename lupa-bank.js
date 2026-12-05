@@ -1,4 +1,14 @@
-import { getUsers, saveUsers } from "./js/modules/storage.js";
+import { getUsers, saveUsers, getCurrentUser } from "./js/modules/storage.js";
+
+function checkLoginStatus() {
+  if (getCurrentUser()) {
+    window.location.replace("dashboard.html");
+  }
+}
+
+checkLoginStatus();
+
+window.addEventListener("pageshow", checkLoginStatus);
 const registerForm = document.getElementById("register-form");
 const loginForm = document.getElementById("login-form");
 
@@ -151,7 +161,5 @@ loginForm.addEventListener("submit", function (event) {
 
   loginForm.reset();
 
-  // OPEN DASHBOARD PAGE
-
-  window.location.href = "dashboard.html";
+  window.location.replace("dashboard.html");
 });
